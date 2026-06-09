@@ -8,17 +8,17 @@ const app = express();
 app.use(cors());
 app.use(express.json());
 
-app.use("/uploads", express.static("C:/uploadEliteSaloonImages"));
+// app.use("/uploads", express.static("C:/uploadEliteSaloonImages"));
 
-app.use("/default", express.static("C:/uploadEliteSaloonImages/default"));
+// app.use("/default", express.static("C:/uploadEliteSaloonImages/default"));
 
 // Connect to MongoDB
 // mongoose.connect('mongodb://localhost:27017/elitesaloon')
-mongoose
-  .connect("mongodb://127.0.0.1:27017/elitesaloon")
+// mongoose
+//   .connect("mongodb://127.0.0.1:27017/elitesaloon")
 
-  .then(() => console.log("MongoDB connected"))
-  .catch((err) => console.log(err, "MongoDB connection error"));
+//   .then(() => console.log("MongoDB connected"))
+//   .catch((err) => console.log(err, "MongoDB connection error"));
 
 // mongoose
 //   .connect(process.env.MONGO_URL)
@@ -39,6 +39,27 @@ app.use("/appointment", require("./routes/appointmentRoutes"));
 
 app.use("/payment", require("./routes/paymentRoutes"));
    app.use("/guest",require("./routes/guestRoutes"));
-app.listen(5000, () => {
-  console.log("Server is running on port 5000");
-});
+
+
+const startServer = async () => {
+  try {
+
+    await mongoose.connect(process.env.MONGO_URL);
+
+    console.log("MongoDB connected");
+
+    app.listen(5000, () => {
+      console.log("Server is running on port 5000");
+    });
+
+  } catch (error) {
+
+    console.log(error);
+
+  }
+};
+
+startServer();
+
+
+

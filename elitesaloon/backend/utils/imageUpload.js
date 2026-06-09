@@ -1,53 +1,70 @@
-const multer = require('multer');
-const path = require('path');
-const fs = require('fs');
 
-const storage = multer.diskStorage({
+// const multer = require("multer");
+// const path = require("path");
 
-    destination: function (req, file, cb) {
+// const cloudinary = require("../config/cloudinary");
 
-        let uploadPath = "C:/uploadEliteSaloonImages";
-        
-        if(file.fieldname === "customerProfileImage"){
-              uploadPath = "C:/uploadEliteSaloonImages/customerProfile";
-        }
-       
-        if(
-            file.fieldname === "ownerShopCertificate" ||
-            file.fieldname === "shopFrontPhoto" ||
-            file.fieldname === "shopInsidePhoto"
-        ){
-              uploadPath = "C:/uploadEliteSaloonImages/shopImage";
-        }
-        if(file.fieldname === "serviceImages"){
-            uploadPath = "C:/uploadEliteSaloonImages/serviceImages";
-        }
-        if(file.fieldname === "productImages"){
-             uploadPath = "C:/uploadEliteSaloonImages/productImages";
-        }if(file.fieldname === "staffProfile"){
-              uploadPath = "C:/uploadEliteSaloonImages/staffProfiles";
-        }if (file.fieldname === "ownerProfileImage") {
-            uploadPath = "C:/uploadEliteSaloonImages/ownerProfile";
-        }
+// const { CloudinaryStorage } = require("multer-storage-cloudinary");
+
+// const storage = new CloudinaryStorage({
+
+//     cloudinary: cloudinary,
+
+//     params: async (req, file) => {
+
+//         let folderName = "elitesalon/others";
+
+//         // Customer
+//         if (file.fieldname === "customerProfileImage") {
+//             folderName = "elitesalon/customerProfiles";
+//         }
+
+//         // Owner Shop Images
+//         if (
+//             file.fieldname === "ownerShopCertificate" ||
+//             file.fieldname === "shopFrontPhoto" ||
+//             file.fieldname === "shopInsidePhoto"
+//         ) {
+//             folderName = "elitesalon/shopImages";
+//         }
+
+//         // Services
+//         if (file.fieldname === "serviceImages") {
+//             folderName = "elitesalon/serviceImages";
+//         }
+
+//         // Products
+//         if (file.fieldname === "productImages") {
+//             folderName = "elitesalon/productImages";
+//         }
+
+//         // Staff
+//         if (file.fieldname === "staffProfile") {
+//             folderName = "elitesalon/staffProfiles";
+//         }
+
+//         // Owner Profile
+//         if (file.fieldname === "ownerProfileImage") {
+//             folderName = "elitesalon/ownerProfiles";
+//         }
+
+//         return {
+//             folder: folderName,
+
+//             allowed_formats: ["jpg", "png", "jpeg", "webp"],
+
+//             public_id: Date.now() + path.parse(file.originalname).name
+//         };
+//     }
+// });
+
+// const upload = multer({
+//     storage: storage
+// });
+
+// module.exports = upload;
 
 
-        // Create folder if not exists
-        if (!fs.existsSync(uploadPath)) {
-        fs.mkdirSync(uploadPath, { recursive: true });
-        }
-
-        cb(null, uploadPath);
-
-    },
-    filename: function (req, file, cb) {
-        cb(null, Date.now() + path.extname(file.originalname)); // Generate a unique filename using the current timestamp and original file extension
-    }
-});
-
-// Initialize multer with the defined storage engine
-const upload = multer({ storage: storage });
-
-module.exports = upload;
 
 // // File filter to accept only images
 // const fileFilter = (req, file, cb) => {
@@ -73,3 +90,69 @@ module.exports = upload;
 // });
 
 // module.exports = upload;
+
+const multer = require("multer");
+const path = require("path");
+
+const cloudinary = require("../config/cloudinary");
+
+const { CloudinaryStorage } = require("multer-storage-cloudinary");
+
+const storage = new CloudinaryStorage({
+
+    cloudinary: cloudinary,
+
+    params: async (req, file) => {
+
+        let folderName = "elitesalon/others";
+
+        // Customer
+        if (file.fieldname === "customerProfileImage") {
+            folderName = "elitesalon/customerProfiles";
+        }
+
+        // Owner Shop Images
+        if (
+            file.fieldname === "ownerShopCertificate" ||
+            file.fieldname === "shopFrontPhoto" ||
+            file.fieldname === "shopInsidePhoto"
+        ) {
+            folderName = "elitesalon/shopImages";
+        }
+
+        // Services
+        if (file.fieldname === "serviceImages") {
+            folderName = "elitesalon/serviceImages";
+        }
+
+        // Products
+        if (file.fieldname === "productImages") {
+            folderName = "elitesalon/productImages";
+        }
+
+        // Staff
+        if (file.fieldname === "staffProfile") {
+            folderName = "elitesalon/staffProfiles";
+        }
+
+        // Owner Profile
+        if (file.fieldname === "ownerProfileImage") {
+            folderName = "elitesalon/ownerProfiles";
+        }
+
+        return {
+            folder: folderName,
+
+            allowed_formats: ["jpg", "png", "jpeg", "webp"],
+
+            public_id:
+                Date.now() + "-" + path.parse(file.originalname).name,
+        };
+    },
+});
+
+const upload = multer({
+    storage: storage,
+});
+
+module.exports = upload;

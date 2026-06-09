@@ -70,15 +70,14 @@ useEffect(() => {
       <div className="dashboard-sidebar">
         <div className="sidebar-header">
           <div className="customer-avatar">
-            <img
-              src={
-                !customer?.customerProfileImage ||
-                customer.customerProfileImage === "default/defaultProfile.png"
-                  ? "http://localhost:5000/uploads/default/defaultProfile.png"
-                  : `http://localhost:5000/uploads/customerProfile/${customer.customerProfileImage}?t=${Date.now()}`
-              }
-              alt={customer.customerName}
-            />
+               <img
+                        src={
+                          customer?.customerProfileImage
+                            ? customer.customerProfileImage
+                            : "/defaultProfile.png"
+                        }
+                        alt={customer.customerName}
+                      />
           </div>
           <h3>{customer.customerName}</h3>
           <p>{customer.customerEmail}</p>

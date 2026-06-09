@@ -9,6 +9,7 @@ import useLoader from "../../hooks/useLoader";
 import CommonLoader from "../../components/CommonLoader";
 import DatePicker from "react-datepicker";
 import "react-datepicker/dist/react-datepicker.css";
+import axios from "axios"
 
 const CustomerRegistration = () => {
   const [form, setForm] = useState({
@@ -150,9 +151,14 @@ const CustomerRegistration = () => {
     if (name === "customerPincode") {
       if (value.length === 6) {
         try {
-          const res = await fetch(
-            `https://api.postalpincode.in/pincode/${value}`,
+          // const res = await fetch(
+          //   `https://api.postalpincode.in/pincode/${value}`,
+          // );
+
+          const res = await axios.get(
+            `https://api.postalpincode.in/pincode/${value}`
           );
+
 
           const data = await res.json();
 

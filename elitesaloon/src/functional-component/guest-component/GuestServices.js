@@ -27,6 +27,15 @@ const GuestServices = ({ handleProtectedNavigation }) => {
 
         if (response.data && response.data.success) {
           const rawServicesList = response.data.data;
+          
+          // MALE ONLY
+          const maleList = rawServicesList.filter(
+            (item) =>
+              item.servicePreferredGender &&
+              item.servicePreferredGender
+                .trim()
+                .toUpperCase() === "MALE",
+          );
 
           // FEMALE ONLY
           const femaleList = rawServicesList.filter(
@@ -37,14 +46,6 @@ const GuestServices = ({ handleProtectedNavigation }) => {
                 .toUpperCase() === "FEMALE",
           );
 
-          // MALE ONLY
-          const maleList = rawServicesList.filter(
-            (item) =>
-              item.servicePreferredGender &&
-              item.servicePreferredGender
-                .trim()
-                .toUpperCase() === "MALE",
-          );
 
           // BOTH ONLY
           const bothList = rawServicesList.filter(
@@ -55,8 +56,8 @@ const GuestServices = ({ handleProtectedNavigation }) => {
                 .toUpperCase() === "BOTH",
           );
 
-          setFemaleServices(femaleList);
           setMaleServices(maleList);
+          setFemaleServices(femaleList);
           setBothServices(bothList);
         }
 
@@ -82,13 +83,15 @@ const GuestServices = ({ handleProtectedNavigation }) => {
 
   let currentServices = [];
 
+ 
+  if (activeTab === "male") {
+    currentServices = maleServices;
+  }
+
   if (activeTab === "female") {
     currentServices = femaleServices;
   }
 
-  if (activeTab === "male") {
-    currentServices = maleServices;
-  }
 
   if (activeTab === "both") {
     currentServices = bothServices;
@@ -135,6 +138,19 @@ const GuestServices = ({ handleProtectedNavigation }) => {
 
       <div className="filters-container">
         <div className="filter-bar">
+
+            <button
+            className={
+              activeTab === "male" ? "active" : ""
+            }
+            onClick={() => {
+              setActiveTab("male");
+              setShowAllServices(false);
+            }}
+          >
+            Male 
+          </button>
+
           <button
             className={
               activeTab === "female" ? "active" : ""
@@ -145,18 +161,6 @@ const GuestServices = ({ handleProtectedNavigation }) => {
             }}
           >
             Female 
-          </button>
-
-          <button
-            className={
-              activeTab === "male" ? "active" : ""
-            }
-            onClick={() => {
-              setActiveTab("male");
-              setShowAllServices(false);
-            }}
-          >
-            Male 
           </button>
 
           <button

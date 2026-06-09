@@ -24,7 +24,7 @@ exports.registerCustomer = async (req, res) => {
   let message =
     "Please enter OTP for customer registration in Elite Saloon\n\n Your OTP is :";
 
-  // console.log(req.body);
+  console.log(req.body);
   try {
     const { customerUsername, customerEmail } = req.body;
     console.log("Request Body Username :" + customerUsername);
@@ -56,6 +56,11 @@ exports.registerCustomer = async (req, res) => {
       // Remove confirmPassword before saving
       const customerData = { ...req.body };
       delete customerData.customerConfirmPassworld;
+
+      // Save cloudinary image URL
+      if (req.file) {
+        customerData.customerProfileImage = req.file.path;
+      }
 
       // Create customer properly
       const customer = new CustomerModel(customerData);
@@ -364,7 +369,7 @@ exports.uploadProfileImage = async (req, res) => {
 
     // If user selected image
     if (req.file) {
-      customer.customerProfileImage = req.file.filename; // Save the filename of the uploaded image to the customer's record in the database
+      customer.customerProfileImage = req.file.path; // Save the filename of the uploaded image to the customer's record in the database
     } else {
       customer.customerProfileImage = "default/defaultProfile.png";
       // customer.customerProfileImage = "defaultProfile.png";

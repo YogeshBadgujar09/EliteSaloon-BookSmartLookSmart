@@ -5,8 +5,8 @@ const imageUpload = require("../utils/imageUpload");
 const CustomerController = require('../controllers/CustomerController/CustomerController');
 // const Customer = require('../models/CustomerModel');
 
-// routes.post('/register', upload.single('customerProfileImage'), CustomerController.registerCustomer);
-routes.post('/register', CustomerController.registerCustomer);
+routes.post('/register', imageUpload.single('customerProfileImage'), CustomerController.registerCustomer);
+// routes.post('/register', CustomerController.registerCustomer);
 
 routes.post('/login', CustomerController.loginCustomer);
 routes.post('/verifyotp', CustomerController.verifyOTP);

@@ -392,12 +392,13 @@ useEffect(() => {
         <div className="profile-card">
           <div className="profile-header">
             <img
-              src={
-                !formData.customerProfileImage ||
-                formData.customerProfileImage === "default/defaultProfile.png"
-                  ? "http://localhost:5000/uploads/default/defaultProfile.png"
-                  : `http://localhost:5000/uploads/customerProfile/${formData.customerProfileImage}`
+             
+               src={
+                      formData?.customerProfileImage
+                        ? formData.customerProfileImage
+                        : "/defaultProfile.png"
               }
+   
               alt="profile"
               className="profile-avatar"
               onClick={handleImageClick}
