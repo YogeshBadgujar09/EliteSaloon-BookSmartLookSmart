@@ -37,9 +37,9 @@ exports.registerOwner = async (req, res) => {
       }
 
       req.body.ownerShopCertificate =
-        req.files.ownerShopCertificate[0].filename;
-      req.body.shopFrontPhoto = req.files.shopFrontPhoto[0].filename;
-      req.body.shopInsidePhoto = req.files.shopInsidePhoto[0].filename;
+        req.files.ownerShopCertificate[0].path;
+      req.body.shopFrontPhoto = req.files.shopFrontPhoto[0].path;
+      req.body.shopInsidePhoto = req.files.shopInsidePhoto[0].path;
 
       const owner = new OwnerModel(req.body);
 
@@ -48,7 +48,7 @@ exports.registerOwner = async (req, res) => {
       // owner.ownerProfileImage = "backend\profiles\defaultProfile.png";
 
       if (req.file) {
-        owner.ownerProfileImage = req.file.filename;
+        owner.ownerProfileImage = req.file.path;
       } else {
         owner.ownerProfileImage = "defaultProfile.png";
       }
@@ -216,7 +216,7 @@ exports.updateOwnerProfile = async (req, res) => {
 
     // Profile Image Update
     if (req.file) {
-      owner.ownerProfileImage = req.file.filename;
+      owner.ownerProfileImage = req.file.path;
     }
 
     owner.ownerUpdatedAt = Date.now();
@@ -293,7 +293,7 @@ exports.resetPassword = async (req, res) => {
 
 exports.addService = async (req, res) => {
   try {
-    const serviceImages = req.files.map((file) => file.filename);
+    const serviceImages = req.files.map((file) => file.path);
 
     const ownerId = req.body.ownerId; // if using auth middleware
 
@@ -347,7 +347,7 @@ exports.updateService = async (req, res) => {
 
     // Handle images
     if (req.files && req.files.length > 0) {
-      const serviceImages = req.files.map((file) => file.filename);
+      const serviceImages = req.files.map((file) => file.path);
       service.serviceImages = serviceImages;
     }
 
@@ -574,7 +574,7 @@ exports.updateProduct = async (req, res) => {
     console.log("Data :", updateData);
 
     if (req.files && req.files.length > 0) {
-      updateData.productImages = req.files.map((file) => file.filename);
+      updateData.productImages = req.files.map((file) => file.path);
     }
 
     const product = await ProductModel.findOneAndUpdate(
@@ -660,7 +660,7 @@ exports.addStaff = async (req, res) => {
 
       // staff.staffProfile = req.file.filename;
       if (req.file) {
-        staff.staffProfile = req.file.filename;
+        staff.staffProfile = req.file.path;
       } else {
         staff.staffProfile = "defaultProfile.png";
       }
@@ -767,7 +767,7 @@ exports.updateStaff = async (req, res) => {
 
     // Update profile image if new file uploaded
     if (req.file) {
-      staff.staffProfile = req.file.filename;
+      staff.staffProfile = req.file.path;
     }
 
     await staff.save();

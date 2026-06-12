@@ -488,6 +488,7 @@ const OwnerDashboard = () => {
         </nav>
       </aside>
 
+ console.log(ownerProfile.ownerProfileImage);
       {/* MAIN CONTENT */}
       <main className="od-main-content">
         <header className="od-header">
@@ -496,16 +497,30 @@ const OwnerDashboard = () => {
             <p>Welcome back, {ownerProfile.ownerName}</p>
           </div>
           <div className="od-header-actions">
-          
+         
             <div className="od-profile-dropdown">
               <img
+                // src={
+                //   ownerProfile.ownerProfileImage?.startsWith("data:")
+                //     ? ownerProfile.ownerProfileImage
+                //     : ownerProfile.ownerProfileImage === "defaultProfile.png"
+                //     ? "http://localhost:5000/uploads/default/defaultProfile.png"
+                //     : `http://localhost:5000/uploads/ownerProfile/${ownerProfile.ownerProfileImage}`
+                // }
+
+                //     src={
+                //      ownerProfile.ownerProfileImage === "defaultProfile.png"
+                //     ? "/defaultProfile.png"
+                //     : ownerProfile.ownerProfileImage
+                // }
+              
                 src={
-                  ownerProfile.ownerProfileImage?.startsWith("data:")
-                    ? ownerProfile.ownerProfileImage
-                    : ownerProfile.ownerProfileImage === "defaultProfile.png"
-                    ? "http://localhost:5000/uploads/default/defaultProfile.png"
-                    : `http://localhost:5000/uploads/ownerProfile/${ownerProfile.ownerProfileImage}`
-                }
+                    !ownerProfile?.ownerProfileImage ||
+                    ownerProfile.ownerProfileImage === "defaultProfile.png"
+                      ? "/defaultProfile.png"
+                      : ownerProfile.ownerProfileImage
+                  }
+
                 alt="Profile"
                 className="od-profile-img"
               />

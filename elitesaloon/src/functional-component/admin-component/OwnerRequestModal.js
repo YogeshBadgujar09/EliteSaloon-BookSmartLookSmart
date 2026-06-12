@@ -108,15 +108,18 @@ const OwnerRequestModal = ({
 
               <br />
 
-              <img
-                // src={owner.ownerShopCertificate}
-                src={`http://localhost:5000/uploads/shopImage/${owner.ownerShopCertificate}`}
+              <img 
+                 src={
+                  owner?.ownerShopCertificate
+                  ? owner?.ownerShopCertificate
+                  : "/defaultProfile.png" }
                 alt="Shop Certificate"
                 className="salon-image ms-3"
                 width="150"
+
               />
               <a
-                href={`http://localhost:5000/uploads/shopImage/${owner.ownerShopCertificate}`}
+                href={owner.ownerShopCertificate}
                 download
                 target="_blank"
                 rel="noreferrer"
@@ -126,6 +129,7 @@ const OwnerRequestModal = ({
                 </Button>
               </a>
             </div>
+
             {/* ✅ Shop Front Photo */}
             <div className="mt-3">
               <label className="form-label fw-bold">Shop Front Photo:</label>
@@ -133,13 +137,13 @@ const OwnerRequestModal = ({
               <br />
 
               <img
-                src={`http://localhost:5000/uploads/shopImage/${owner.shopFrontPhoto}`}
+                src={owner.shopFrontPhoto}
                 alt="Shop Front"
                 className="salon-image ms-3"
                 width="150"
               />
               <a
-                href={`http://localhost:5000/uploads/shopImage/${owner.shopFrontPhoto}`}
+                href={owner.shopFrontPhoto}
                 download
                 target="_blank"
                 rel="noreferrer"
@@ -157,13 +161,13 @@ const OwnerRequestModal = ({
               <br />
 
               <img
-                src={`http://localhost:5000/uploads/shopImage/${owner.shopInsidePhoto}`}
+                src={owner.shopInsidePhoto}
                 alt="Shop Inside"
                 className="salon-image ms-3"
                 width="150"
               />
               <a
-                href={`http://localhost:5000/uploads/shopImage/${owner.shopInsidePhoto}`}
+                href={owner.shopInsidePhoto}
                 download
                 target="_blank"
                 rel="noreferrer"

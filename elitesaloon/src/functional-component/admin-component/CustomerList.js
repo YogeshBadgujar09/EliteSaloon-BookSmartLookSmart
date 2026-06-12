@@ -105,12 +105,21 @@ const CustomerList = () => {
                 {/* PROFILE */}
                 <div className="profile-section">
                   <img
-                    src={
-                      !selectedCustomer?.customerProfileImage ||
-                      selectedCustomer.customerProfileImage ===
-                        "defaultProfile.png"
-                        ?"http://localhost:5000/uploads/default/defaultProfile.png" 
-                        : `http://localhost:5000/uploads/customerProfile/${selectedCustomer.customerProfileImage}`
+                    // src={
+                    //   !selectedCustomer?.customerProfileImage ||
+                    //   selectedCustomer.customerProfileImage ===
+                    //     "defaultProfile.png"
+                    //     ?"http://localhost:5000/uploads/default/defaultProfile.png" 
+                    //     : `http://localhost:5000/uploads/customerProfile/${selectedCustomer.customerProfileImage}`
+                    // }
+
+                  //    owner?.ownerShopCertificate
+                  // ? owner?.ownerShopCertificate
+                  // : "/defaultProfile.png" }
+                    src = {
+                      selectedCustomer?.customerProfileImage
+                      ? selectedCustomer?.customerProfileImage
+                      : "/defaultProfile.png" 
                     }
                     alt="profile"
                     className="owner-photo"

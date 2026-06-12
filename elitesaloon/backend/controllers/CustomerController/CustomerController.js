@@ -371,7 +371,7 @@ exports.uploadProfileImage = async (req, res) => {
     if (req.file) {
       customer.customerProfileImage = req.file.path; // Save the filename of the uploaded image to the customer's record in the database
     } else {
-      customer.customerProfileImage = "default/defaultProfile.png";
+      customer.customerProfileImage = "defaultProfile.png";
       // customer.customerProfileImage = "defaultProfile.png";
     }
 
@@ -425,7 +425,9 @@ exports.updateCustomerProfile = async (req, res) => {
     if (customerState) customer.customerState = customerState;
 
     if (req.file) {
-      customer.customerProfileImage = req.file.filename;
+      customer.customerProfileImage = req.file.path;
+    } else {
+      customer.customerProfileImage = "defaultProfile.png";
     }
 
     customer.customerUpdatedAt = Date.now();
